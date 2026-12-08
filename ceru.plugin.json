@@ -1,0 +1,85 @@
+{
+  "manifest": {
+    "manifestVersion": 3,
+    "id": "ceru.traditional-lyrics",
+    "name": "繁体歌词",
+    "version": "1.0.0",
+    "author": "澜音",
+    "description": "使用 OpenCC 词库将简体歌词转换为繁体显示（支持台湾正体/香港繁体/标准繁体），保留逐字时间轴且不转换罗马音",
+    "engines": {
+      "hostApi": "^3.0.0",
+      "logicRuntime": "ceru-js@1"
+    },
+    "entry": {
+      "logic": {
+        "module": "logic.main"
+      },
+      "views": [
+        {
+          "id": "player-toggle",
+          "kind": "component",
+          "module": "view.toggle"
+        },
+        {
+          "id": "settings-panel",
+          "kind": "component",
+          "module": "view.settings"
+        }
+      ]
+    },
+    "provides": {
+      "actions": [
+        {
+          "id": "toggle",
+          "title": "切换繁体歌词"
+        },
+        {
+          "id": "updateSettings",
+          "title": "更新繁体歌词设置"
+        },
+        {
+          "id": "getState",
+          "title": "获取繁体歌词状态"
+        },
+        {
+          "id": "requestPermission",
+          "title": "申请处理歌词权限"
+        }
+      ]
+    },
+    "uses": {
+      "permissions": [
+        {
+          "key": "lyrics",
+          "name": "lyrics.intercept",
+          "reason": "在歌词加载后将简体歌词转换为繁体显示"
+        }
+      ]
+    },
+    "ui": {
+      "pages": [
+        {
+          "id": "settings",
+          "title": "繁体歌词",
+          "mount": "settings",
+          "view": "settings-panel"
+        }
+      ],
+      "slots": [
+        {
+          "id": "player-toggle-btn",
+          "slot": "player.actions",
+          "mode": "append",
+          "view": "player-toggle"
+        }
+      ]
+    }
+  },
+  "framework": "vue",
+  "entries": {
+    "logic.main": "src/index.ts",
+    "view.toggle": "src/PlayerToggle.vue",
+    "view.settings": "src/SettingsPanel.vue"
+  },
+  "output": "dist/plugin.js"
+}

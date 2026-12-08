@@ -1,0 +1,24 @@
+{
+  "name": "ceru-plugin-traditional-lyrics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ceru-plugin dev",
+    "build": "ceru-plugin build",
+    "typecheck": "ceru-plugin typecheck",
+    "check:compat": "ceru-plugin check-compat",
+    "validate": "ceru-plugin validate dist/plugin.js",
+    "test": "node --experimental-strip-types --test tests/converter.test.ts"
+  },
+  "dependencies": {
+    "@shiqianjiang/ceru-plugin-sdk": "^3.0.0",
+    "opencc-js": "^1.0.5"
+  },
+  "devDependencies": {
+    "@shiqianjiang/ceru-plugin-cli": "^3.0.0",
+    "tdesign-vue-next": "1.15.4",
+    "typescript": "~5.9.3",
+    "vue": "^3.5.21"
+  }
+}
